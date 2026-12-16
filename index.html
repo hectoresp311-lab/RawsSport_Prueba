@@ -92,7 +92,7 @@
             pointer-events: none;
         }
 
-        /* Imagen de bienvenida fluida: se adapta tanto al ancho como al alto (útil si giran el teléfono) */
+        /* Imagen de bienvenida fluida: se adapta tanto al ancho como al alto */
         .logo-bienvenida-fluido {
             width: min(72vw, 320px);
             max-height: 55dvh;
@@ -146,7 +146,7 @@
                         box-shadow 0.45s ease;
         }
 
-        /* Efecto hover solo en dispositivos con puntero (computadoras) para evitar bloqueos táctiles */
+        /* Efecto hover solo en dispositivos con puntero (computadoras) */
         @media (hover: hover) {
             .tarjeta-producto:hover {
                 transform: translateY(-6px);
@@ -192,8 +192,8 @@
     <!-- =========================================================================
          3. PANTALLA DE BIENVENIDA (SPLASH SCREEN - 3 SEGUNDOS)
          DOCUMENTACIÓN:
-         - Cambia el atributo src="logo_nombre.jpeg" si guardas tu imagen con otro nombre.
-         - Esta pantalla dura exactamente 3000 milisegundos (3 segundos).
+         - Muestra tu imagen desde "img/logo_nombre.jpeg".
+         - Dura exactamente 3000 milisegundos (3 segundos).
          ========================================================================= -->
     <div id="pantalla-bienvenida" role="dialog" aria-label="Bienvenida a Raws Sports">
         <!-- Contenedor de la imagen principal de bienvenida -->
@@ -214,11 +214,10 @@
          4. BARRA DE NAVEGACIÓN SUPERIOR (RESPONSIVA EN TELÉFONO, TABLET Y PC)
          DOCUMENTACIÓN:
          - Contiene los botones de filtro ("Todos", "Ropa", "Suplementos").
-         - En pantallas muy angostas permite deslizar los botones sin romper el diseño.
-         - Arriba a la derecha tiene el espacio reservado para tu logo (#espacio-logo).
+         - Arriba a la derecha muestra tu logo ampliado e integrado al fondo negro.
          ========================================================================= -->
-    <header class="sticky top-0 z-40 bg-negro-puro/90 backdrop-blur-md border-b border-beige-arena/15">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-[4.5rem] sm:h-20 py-2 flex items-center justify-between gap-2 sm:gap-4">
+    <header class="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-beige-arena/15">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-[5.5rem] sm:min-h-[6.5rem] py-2 flex items-center justify-between gap-2 sm:gap-4">
             
             <!-- Menú de navegación adaptable con scroll táctil horizontal en pantallas muy pequeñas -->
             <nav class="flex items-center gap-1.5 sm:gap-3 overflow-x-auto no-scrollbar py-1" aria-label="Filtro de categorías">
@@ -240,19 +239,20 @@
             </nav>
 
             <!-- =================================================================
-                 ESPACIO RESERVADO ARRIBA A LA DERECHA PARA COLOCAR TU LOGO
+                 LOGO AMPLIADO E INTEGRADO ARRIBA A LA DERECHA
                  DOCUMENTACIÓN:
-                 - Reemplaza el src="logo_nombre.jpeg" por la ruta de tu logo.
+                 - Apunta a "img/logo_nombre.jpeg".
+                 - Escala automáticamente: 64px en celular, 80px en tablet y 96px en PC.
                  ================================================================= -->
             <div id="espacio-logo" 
-                 title="Espacio para logo de Raws Sports"
-                 class="w-12 h-12 sm:w-16 sm:h-16 rounded-xl border border-beige-arena/25 bg-negro-tarjeta flex items-center justify-center overflow-hidden p-1 shrink-0 transition-colors hover:border-beige-arena/60">
-                <img src="img/logo_Dragon.jpeg" 
+                 title="Raws Sports"
+                 class="h-16 sm:h-20 md:h-24 w-auto flex items-center justify-end shrink-0">
+                <img src="img/logo_nombre.jpeg" 
                      alt="Logo Raws Sports" 
                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                     class="w-full h-full object-contain">
-                <span class="hidden text-[9px] sm:text-[10px] font-serif tracking-widest uppercase text-beige-apagado text-center leading-tight">
-                    TU LOGO
+                     class="h-full w-auto max-w-[140px] sm:max-w-[180px] object-contain">
+                <span class="hidden text-xs font-serif tracking-widest uppercase text-beige-apagado text-center leading-tight px-3 py-2 border border-beige-arena/25 rounded-lg">
+                    RAWS SPORT
                 </span>
             </div>
 
@@ -281,10 +281,10 @@
         /* =====================================================================
            A. LISTA DE TUS 3 PRODUCTOS (EDITA AQUÍ TUS FOTOS, NOMBRES Y CATEGORÍAS)
            =====================================================================
-           Instrucciones para personalizar:
+           Instrucciones para personalizar o agregar más productos:
            1. "nombre": Escribe el nombre que aparecerá debajo de cada foto.
            2. "categoria": Usa exactamente 'ropa' o 'suplementos' para que el filtro funcione.
-           3. "imagen": Coloca el nombre de tu archivo (ej. 'foto1.jpg') o una URL.
+           3. "imagen": Coloca la ruta de tu archivo dentro de la carpeta img/ (ej. 'img/foto.jpeg').
         */
         const productos = [
             {
